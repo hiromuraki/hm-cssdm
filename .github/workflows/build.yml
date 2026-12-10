@@ -1,0 +1,49 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Compile plugins
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup SourcePawn compiler
+        uses: rumblefrog/setup-sp@master
+        with:
+          version: '1.12.x'
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Compile
+        run: |
+          set -euo pipefail
+          mkdir -p build/addons/sourcemod/plugins
+          for src in cstrike/addons/sourcemod/scripting/*.sp; do
+            name=$(basename "$src" .sp)
+            echo "::group::compile $name"
+            spcomp "$src" -o "build/addons/sourcemod/plugins/$name.smx"
+            echo "::endgroup::"
+          done
+
+      - name: Stage resources
+        run: |
+          set -euo pipefail
+          cp -r cstrike/addons/sourcemod/translations build/addons/sourcemod/
+          mkdir -p build/cfg/sourcemod
+          cp -r cstrike/cfg/sourcemod/hm_cssdm build/cfg/sourcemod/
+          cp README.md LICENSE build/
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: hm-cssdm
+          path: build/
+          if-no-files-found: error

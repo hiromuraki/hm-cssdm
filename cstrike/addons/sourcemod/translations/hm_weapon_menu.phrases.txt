@@ -1,0 +1,88 @@
+"Phrases"
+{
+	"WeaponMenuAliveOnly"
+	{
+		"en"		"[HM Weapon Menu] The weapon menu can only be opened while alive."
+		"chi"		"[HM Weapon Menu] 武器菜单只能在存活时打开。"
+	}
+
+	"MainMenuTitle"
+	{
+		"en"		"Select your loadout\n-----------------------"
+		"chi"		"选择你的装备模式\n-----------------------"
+	}
+
+	"NewWeapons"
+	{
+		"en"		"New Weapons"
+		"chi"		"重新选择武器"
+	}
+
+	"RandomWeapons"
+	{
+		"en"		"Random Weapons"
+		"chi"		"随机武器"
+	}
+
+	"CategoryMenuTitle"
+	{
+		"en"		"Primary & Secondary Weapons\n-----------------------"
+		"chi"		"主武器与手枪\n-----------------------"
+	}
+
+	"CategoryAssault"
+	{
+		"en"		"Assault Rifles"
+		"chi"		"突击步枪"
+	}
+
+	"CategorySniper"
+	{
+		"en"		"Sniper Rifles"
+		"chi"		"狙击步枪"
+	}
+
+	"CategorySMG"
+	{
+		"en"		"Submachine Guns"
+		"chi"		"冲锋枪"
+	}
+
+	"CategoryShotgun"
+	{
+		"en"		"Shotguns"
+		"chi"		"霰弹枪"
+	}
+
+	"CategoryMG"
+	{
+		"en"		"Machine Guns"
+		"chi"		"机枪"
+	}
+
+	"CategoryPistol"
+	{
+		"en"		"Pistols"
+		"chi"		"手枪"
+	}
+
+	"WeaponEquipped"
+	{
+		"#format"	"{1:s}"
+		"en"		"[HM Weapon Menu] Equipped: {1}"
+		"chi"		"[HM Weapon Menu] 已装备：{1}"
+	}
+
+	"RandomWeaponGiven"
+	{
+		"#format"	"{1:s},{2:s}"
+		"en"		"[HM Weapon Menu] Random weapons: {1} + {2}"
+		"chi"		"[HM Weapon Menu] 随机武器：{1} + {2}"
+	}
+
+	"WeaponMenuHint"
+	{
+		"en"		"[HM Weapon Menu] Type \"weapon_menu\" (or !weapon_menu) while alive to choose weapons."
+		"chi"		"[HM Weapon Menu] 存活时输入 weapon_menu（或 !weapon_menu）选择武器。"
+	}
+}

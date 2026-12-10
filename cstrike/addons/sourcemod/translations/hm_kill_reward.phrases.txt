@@ -1,0 +1,22 @@
+"Phrases"
+{
+	"KillRewardAmmo"
+	{
+		"en"		"[HM Kill Reward] Kill reward: ammo refilled"
+		"chi"		"[HM Kill Reward] 击杀奖励：弹药已补满"
+	}
+
+	"KillRewardHealth"
+	{
+		"#format"	"{1:d}"
+		"en"		"[HM Kill Reward] Kill reward: +{1} HP"
+		"chi"		"[HM Kill Reward] 击杀奖励：生命值 +{1}"
+	}
+
+	"KillRewardArmor"
+	{
+		"#format"	"{1:d}"
+		"en"		"[HM Kill Reward] Kill reward: +{1} armor"
+		"chi"		"[HM Kill Reward] 击杀奖励：护甲 +{1}"
+	}
+}
