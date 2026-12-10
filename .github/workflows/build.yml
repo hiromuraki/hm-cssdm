@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -15,9 +15,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
       - name: Setup SourcePawn compiler
-        uses: rumblefrog/setup-sp@master
+        uses: rumblefrog/setup-sp@v1.3.1
         with:
           version: '1.12.x'
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -25,25 +27,52 @@ jobs:
       - name: Compile
         run: |
           set -euo pipefail
-          mkdir -p build/addons/sourcemod/plugins
+          mkdir -p build/cstrike/addons/sourcemod/plugins
           for src in cstrike/addons/sourcemod/scripting/*.sp; do
             name=$(basename "$src" .sp)
             echo "::group::compile $name"
-            spcomp "$src" -o "build/addons/sourcemod/plugins/$name.smx"
+            spcomp "$src" -o "build/cstrike/addons/sourcemod/plugins/$name.smx"
             echo "::endgroup::"
           done
 
       - name: Stage resources
         run: |
           set -euo pipefail
-          cp -r cstrike/addons/sourcemod/translations build/addons/sourcemod/
-          mkdir -p build/cfg/sourcemod
-          cp -r cstrike/cfg/sourcemod/hm_cssdm build/cfg/sourcemod/
+          cp -r cstrike/addons/sourcemod/translations build/cstrike/addons/sourcemod/
+          mkdir -p build/cstrike/cfg/sourcemod
+          cp -r cstrike/cfg/sourcemod/hm_cssdm build/cstrike/cfg/sourcemod/
           cp README.md LICENSE build/
+
+      - name: Package
+        run: |
+          set -euo pipefail
+          cd build
+          zip -qr "$GITHUB_WORKSPACE/hm-cssdm.zip" .
+          cd ..
+          unzip -l hm-cssdm.zip | tail -3
 
       - name: Upload artifact
         uses: actions/upload-artifact@v7
         with:
           name: hm-cssdm
-          path: build/
+          path: hm-cssdm.zip
           if-no-files-found: error
+
+      - name: Release
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          git fetch --tags --force
+          prefix="v$(TZ=Asia/Shanghai date +%Y.%m.%d)"
+          max=0
+          for t in $(git tag -l "${prefix}-*"); do
+            n=${t##*-}
+            if [ "$n" -gt "$max" ]; then max=$n; fi
+          done
+          tag="${prefix}-$((max + 1))"
+          echo "release tag: $tag"
+          git tag "$tag"
+          git push origin "$tag"
+          gh release create "$tag" hm-cssdm.zip --title "$tag" --generate-notes
