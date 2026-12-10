@@ -1,5 +1,8 @@
 # hm-cssdm
 
+[![release](https://img.shields.io/github/v/release/hiromuraki/hm-cssdm)](https://github.com/hiromuraki/hm-cssdm/releases/latest)
+[![license](https://img.shields.io/github/license/hiromuraki/hm-cssdm)](LICENSE)
+
 Counter-Strike: Source 死斗服务器使用的 SourceMod 插件集，配合 [hm-gamesrv/counter-strike-source](https://github.com/hm-gamesrv/counter-strike-source) 镜像部署。
 
 ## 插件
