@@ -9,6 +9,10 @@
 #include <sourcemod>
 #include <sdktools>
 
+#if !defined PLUGIN_VERSION
+#define PLUGIN_VERSION "dev"
+#endif
+
 ConVar g_cvarSpawnArmor;     // 出生护甲：0=无，1=护甲，2=头盔+护甲
 
 public Plugin myinfo =
@@ -16,7 +20,7 @@ public Plugin myinfo =
 	name = "HM Spawn Armor",
 	author = "HiroMuraki / DeepSeek",
 	description = "出生时给予护甲（0=无，1=护甲，2=护甲+头盔）",
-	version = "1.0.0",
+	version = PLUGIN_VERSION,
 	url = ""
 };
 

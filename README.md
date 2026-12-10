@@ -7,13 +7,13 @@ Counter-Strike: Source 死斗服务器使用的 SourceMod 插件集，配合 [hm
 
 ## 插件
 
-| 源文件 | 插件名 | 版本 | 功能 |
-| --- | --- | --- | --- |
-| `hm_cssdm.sp` | HM CSS DM | 1.7.0 | 自动复活、智能/随机出生点、重生保护、禁用购买、禁止丢枪、移除 C4 |
-| `hm_weapon_menu.sp` | HM Weapon Menu | 1.0.0 | 武器选择菜单，复活后自动装备上次选择 |
-| `hm_kill_reward.sp` | HM Kill Reward | 1.0.0 | 击杀回满弹药并回复生命值、护甲 |
-| `hm_spawn_armor.sp` | HM Spawn Armor | 1.0.0 | 出生给予护甲或护甲加头盔 |
-| `hm_weapon_cleanup.sp` | HM Weapon Cleanup | 1.0.0 | 清除地图初始武器与玩家掉落的武器 |
+| 源文件 | 插件名 | 功能 |
+| --- | --- | --- |
+| `hm_cssdm.sp` | HM CSS DM | 自动复活、智能/随机出生点、重生保护、禁用购买、禁止丢枪、移除 C4 |
+| `hm_weapon_menu.sp` | HM Weapon Menu | 武器选择菜单，复活后自动装备上次选择 |
+| `hm_kill_reward.sp` | HM Kill Reward | 击杀回满弹药并回复生命值、护甲 |
+| `hm_spawn_armor.sp` | HM Spawn Armor | 出生给予护甲或护甲加头盔 |
+| `hm_weapon_cleanup.sp` | HM Weapon Cleanup | 清除地图初始武器与玩家掉落的武器 |
 
 ## 目录结构
 
@@ -43,10 +43,12 @@ CI 由 `.github/workflows/build.yml` 定义：`rumblefrog/setup-sp` 安装 Sourc
 
 tag 形如 `v2026.12.10-1`：日期取 `Asia/Shanghai`，末段为当日第几次构建，按当日已有 tag 递增。zip 解压后直接合并 `cstrike/` 到服务端同名目录。
 
+插件版本不写死在源码中：`myinfo.version` 取 `PLUGIN_VERSION` 宏，CI 编译时注入本次发布 tag，`sm plugins list` 显示的即为发布版本；未注入时显示 `dev`。
+
 本地编译：
 
 ```bash
-spcomp cstrike/addons/sourcemod/scripting/hm_cssdm.sp -o hm_cssdm.smx
+spcomp cstrike/addons/sourcemod/scripting/hm_cssdm.sp PLUGIN_VERSION='"dev"' -o hm_cssdm.smx
 ```
 
 ## 安装

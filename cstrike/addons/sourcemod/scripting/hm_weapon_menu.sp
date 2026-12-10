@@ -5,6 +5,10 @@
 #include <cstrike>
 #include <sdktools>
 
+#if !defined PLUGIN_VERSION
+#define PLUGIN_VERSION "dev"
+#endif
+
 #define WEAPON_COUNT 24
 #define MENU_TIME MENU_TIME_FOREVER
 
@@ -69,7 +73,7 @@ public Plugin myinfo =
 	name = "HM Weapon Menu",
 	author = "HiroMuraki / DeepSeek",
 	description = "CS:S 武器选择菜单（含手枪）：新武器/随机武器，复活自动装备上次选择",
-	version = "1.0.0",
+	version = PLUGIN_VERSION,
 	url = ""
 };
 

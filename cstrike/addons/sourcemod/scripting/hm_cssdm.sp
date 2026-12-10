@@ -6,6 +6,10 @@
 #include <sdktools>
 #include <sdkhooks>
 
+#if !defined PLUGIN_VERSION
+#define PLUGIN_VERSION "dev"
+#endif
+
 // 智能出生点参数（内部参数，不暴露为 cvar）
 #define SMART_SPAWN_ENABLED       1         // 0=关闭智能选点，1=开启
 #define SMART_SPAWN_MIN_DIST      300.0     // 与最近敌人的距离下限（units），低于此排除
@@ -51,7 +55,7 @@ public Plugin myinfo =
 	name = "HM CSS DM",
 	author = "Codex",
 	description = "CS:S 死亡竞赛：自动复活、智能/随机出生点、重生保护、禁止丢枪、禁用购买、移除C4",
-	version = "1.7.0",
+	version = PLUGIN_VERSION,
 	url = ""
 };
 

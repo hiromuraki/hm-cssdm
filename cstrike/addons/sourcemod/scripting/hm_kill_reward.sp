@@ -4,6 +4,10 @@
 #include <sourcemod>
 #include <sdktools>
 
+#if !defined PLUGIN_VERSION
+#define PLUGIN_VERSION "dev"
+#endif
+
 ConVar g_cvarAmmoRefill;     // 击杀后是否回满弹药
 ConVar g_cvarHealthRefill;   // 击杀后回复的生命值
 ConVar g_cvarHeadshotHealth; // 爆头额外回复的生命值
@@ -14,7 +18,7 @@ public Plugin myinfo =
 	name = "HM Kill Reward",
 	author = "HiroMuraki / DeepSeek",
 	description = "击杀奖励：回满弹药 + 回复生命值",
-	version = "1.0.0",
+	version = PLUGIN_VERSION,
 	url = ""
 };
 

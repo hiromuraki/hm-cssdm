@@ -5,6 +5,10 @@
 #include <sdktools>
 #include <sdkhooks>
 
+#if !defined PLUGIN_VERSION
+#define PLUGIN_VERSION "dev"
+#endif
+
 // 死亡后延迟多久清理掉落武器（秒），确保武器已全部落地
 #define DROP_CLEANUP_DELAY 0.1
 
@@ -13,7 +17,7 @@ public Plugin myinfo =
 	name = "HM Weapon Cleanup",
 	author = "HiroMuraki / DeepSeek",
 	description = "清除地图初始武器与掉落武器，避免武器堆积",
-	version = "1.0.0",
+	version = PLUGIN_VERSION,
 	url = ""
 };
 
