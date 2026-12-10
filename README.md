@@ -31,12 +31,14 @@ cstrike/
 
 ## 构建
 
-CI 由 `.github/workflows/build.yml` 定义，通过 `rumblefrog/setup-sp` 安装 SourcePawn 编译器，逐个编译 `scripting/*.sp`，产物以 artifact 形式发布，内容为可部署目录：
+CI 由 `.github/workflows/build.yml` 定义：`rumblefrog/setup-sp` 安装 SourcePawn 编译器，逐个编译 `scripting/*.sp`，把 `cstrike/`、`README.md`、`LICENSE` 打成 `hm-cssdm.zip`。
 
-1. `addons/sourcemod/plugins/*.smx`
-2. `addons/sourcemod/translations/`
-3. `cfg/sourcemod/hm_cssdm/`
-4. `README.md` 与 `LICENSE`
+| 触发 | 行为 |
+| --- | --- |
+| `pull_request`、`workflow_dispatch` | 编译并上传 artifact `hm-cssdm` |
+| `push` 到 `main` | 额外打 tag 并发布 release |
+
+tag 形如 `v2026.12.10-1`：日期取 `Asia/Shanghai`，末段为当日第几次构建，按当日已有 tag 递增。zip 解压后直接合并 `cstrike/` 到服务端同名目录。
 
 本地编译：
 
@@ -71,7 +73,7 @@ spcomp cstrike/addons/sourcemod/scripting/hm_cssdm.sp -o hm_cssdm.smx
 
 ## 出生点数据
 
-`cfg/sourcemod/hm_cssdm/spawns/<地图>.txt` 收录 59 张地图的出生点，**坐标数据来自原 CS:S Deathmatch（CSSDM）插件随附的出生点文件**，行格式沿用其六列纯文本 `x y z pitch yaw roll`，每行一个出生点。
+`cfg/sourcemod/hm_cssdm/spawns/<地图>.txt` 收录 59 张地图的出生点，**坐标数据来自原 CS:S Deathmatch（[CSSDM](https://github.com/alliedmodders/cssdm)）随附的出生点文件**，行格式沿用其六列纯文本 `x y z pitch yaw roll`，每行一个出生点。
 
 加载规则：
 
